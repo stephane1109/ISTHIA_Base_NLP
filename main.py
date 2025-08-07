@@ -14,7 +14,7 @@ stemmer = FrenchStemmer()
 
 # Fonction d'affichage explicative
 def afficher_tags_pos():
-    st.markdown("### ✳️ Liste des étiquettes grammaticales SpaCy (POS)")
+    st.markdown("###Liste des étiquettes grammaticales SpaCy (POS)")
     st.markdown("""
 | Étiquette | Signification |
 |----------|---------------|
@@ -71,14 +71,14 @@ def nettoyer_texte(texte, options, lemmatisation=False, stemming=False, keep_cas
     return mots_utiles
 
 # TITRE
-st.title("🧹 Prétraitement linguistique d’un texte (français)")
+st.title("Prétraitement linguistique d’un texte (français)")
 
 st.markdown("""
 Cette application permet de **prétraiter un fichier texte** (.txt) : suppression de certains mots grammaticaux, lemmatisation, stemming, minuscule, chiffres, etc.
 """)
 
 # UPLOADER LE FICHIER
-fichier = st.file_uploader("📄 Importer un fichier texte (.txt)", type=["txt"], key="fichier_txt")
+fichier = st.file_uploader("Importer un fichier texte (.txt)", type=["txt"], key="fichier_txt")
 
 if fichier is not None:
     texte_brut = fichier.read().decode("utf-8")
@@ -119,7 +119,7 @@ if fichier is not None:
         )
         texte_final = " ".join(mots_nettoyes)
 
-        st.subheader("✅ Texte après prétraitement")
+        st.subheader("Texte après prétraitement")
         st.text(texte_final[:1000] + "...")
 
         st.download_button(
