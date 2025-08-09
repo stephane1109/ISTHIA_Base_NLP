@@ -86,7 +86,7 @@ if fichier is not None:
     st.text(texte_brut[:1000] + "...")
 
     # Options de traitement
-    st.sidebar.header("🛠️ Options de nettoyage")
+    st.sidebar.header("Options de nettoyage")
     opt_dets = st.sidebar.checkbox("Supprimer les déterminants (le, la, un...)", value=True)
     opt_pron = st.sidebar.checkbox("Supprimer les pronoms (je, il, nous...)", value=True)
     opt_prep = st.sidebar.checkbox("Supprimer les prépositions (à, de, avec...)", value=True)
@@ -108,7 +108,7 @@ if fichier is not None:
         "Supprimer tous les verbes"
     ], [opt_dets, opt_pron, opt_prep, opt_conj, opt_advb, opt_verb]) if actif]
 
-    if st.button("🚀 Lancer le prétraitement"):
+    if st.button("Lancer le prétraitement"):
         mots_nettoyes = nettoyer_texte(
             texte_brut,
             choix_options,
@@ -123,7 +123,7 @@ if fichier is not None:
         st.text(texte_final[:1000] + "...")
 
         st.download_button(
-            label="📥 Télécharger le texte nettoyé",
+            label="Télécharger le texte nettoyé",
             data=texte_final.encode("utf-8"),
             file_name="texte_nettoye.txt",
             mime="text/plain"
